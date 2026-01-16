@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONE FACTORY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@200;300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c2c2c;
+            --secondary: #1a1a1a;
+            --accent: #b8956a;
+            --beige: #e8dcc4;
+            --camel: #c19a6b;
+            --olive: #8b8370;
+            --bg: #fefdfb;
+            --card-bg: #f9f7f4;
+            --text: #2c2c2c;
+            --text-light: #6b6b6b;
+            --border: #e8e3db;
+            --hover: #f5f3ef;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        /* Header */
+        .header {
+            background: #000;
+            height: 700px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .slide.active { opacity: 1; }
+        
+        .slide-1 {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                        url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1920&q=80') center/cover;
+        }
+        
+        .slide-2 {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)),
+                        url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1920&q=80') center/cover;
+        }
+        
+        .slide-3 {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)),
+                        url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1920&q=80') center/cover;
+        }
+        
+        .slide-content {
+            text-align: center;
+            z-index: 2;
+        }
+        
+        .banner-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 120px;
+            font-weight: 300;
+            color: white;
+            letter-spacing: 20px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+        
+        .banner-subtitle {
+            font-size: 14px;
+            color: white;
+            letter-spacing: 8px;
+            font-weight: 300;
+            text-transform: uppercase;
+            margin-bottom: 60px;
+        }
+        
+        .banner-cta {
+            display: inline-block;
+            padding: 16px 60px;
+            background: transparent;
+            color: white;
+            border: 1px solid white;
+            text-decoration: none;
+            font-weight: 400;
+            letter-spacing: 3px;
+            transition: all 0.4s ease;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+        
+        .banner-cta:hover {
+            background: var(--beige);
+            color: var(--primary);
+            border-color: var(--beige);
+        }
+        
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 60px;
+            z-index: 10;
+            pointer-events: none;
+        }
+        
+        .nav-btn {
+            width: 50px;
+            height: 50px;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.4);
+            cursor: pointer;
+            font-size: 20px;
+            color: white;
+            transition: all 0.3s;
+            pointer-events: all;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+        }
+        
+        .slider-dots {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 16px;
+            z-index: 10;
+        }
+        
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: rgba(255,255,255,0.4);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .dot.active {
+            background: white;
+            width: 40px;
+        }
+        
+        .search-area {
+            position: absolute;
+            top: 30px;
+            right: 60px;
+            display: flex;
+            gap: 20px;
+            z-index: 20;
+        }
+        
+        .search-input {
+            width: 280px;
+            padding: 12px 24px;
+            border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            color: white;
+            font-size: 12px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        .search-input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: rgba(255,255,255,0.6);
+            background: rgba(0,0,0,0.5);
+        }
+        
+        .tag {
+            padding: 8px 20px;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+            font-size: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: rgba(255,255,255,0.8);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .tag:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+            color: white;
+        }
+        
+        .tag.active {
+            background: white;
+            color: #000;
+            border-color: white;
+        }
+        
+        /* Main Navigation */
+        .main-nav {
+            background: var(--beige);
+            padding: 0 60px;
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .nav-item {
+            padding: 24px 0;
+            color: var(--text-light);
+            font-size: 11px;
+            font-weight: 400;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+        }
+        
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--camel);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        
+        .nav-item:hover,
+        .nav-item.active {
+            color: var(--primary);
+        }
+        
+        .nav-item.active::after {
+            transform: scaleX(1);
+        }
+        
+        /* Container */
+        .container {
+            display: flex;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: var(--card-bg);
+            border-right: 1px solid var(--border);
+            padding: 60px 0;
+        }
+        
+        .sidebar-title {
+            padding: 0 40px 30px;
+            font-weight: 400;
+            color: var(--text);
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 30px;
+        }
+        
+        .category-item {
+            padding: 18px 40px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 13px;
+            color: var(--text-light);
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+        
+        .category-item:hover {
+            background: var(--beige);
+            color: var(--text);
+        }
+        
+        .category-item.active {
+            background: var(--camel);
+            color: white;
+            font-weight: 400;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 80px 60px;
+        }
+        
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 56px;
+            font-weight: 300;
+            color: var(--text);
+            margin-bottom: 60px;
+            letter-spacing: 2px;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+        
+        .product-item {
+            background: white;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        
+        .product-item:hover {
+            transform: translateY(-8px);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 450px;
+            background: var(--card-bg);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--camel);
+            color: white;
+            padding: 8px 16px;
+            font-size: 9px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .product-info {
+            padding: 30px 0;
+        }
+        
+        .product-name {
+            font-weight: 300;
+            margin-bottom: 12px;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            color: var(--text);
+        }
+        
+        .product-price {
+            color: var(--text);
+            font-weight: 400;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+        }
+        
+        .product-price-old {
+            color: var(--text-light);
+            text-decoration: line-through;
+            font-size: 14px;
+            margin-left: 12px;
+            font-weight: 300;
+        }
+        
+        /* Quick Menu */
+        .quick-menu {
+            position: fixed;
+            right: 40px;
+            bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 1000;
+        }
+        
+        .quick-btn {
+            width: 50px;
+            height: 50px;
+            background: var(--camel);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 20px;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .quick-btn:hover {
+            background: var(--accent);
+        }
+        
+        .quick-btn.kakao {
+            background: #FEE500;
+            color: #3C1E1E;
+        }
+        
+        .quick-btn.kakao:hover {
+            background: #FDD835;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="slide slide-1 active">
+            <div class="slide-content">
+                <h1 class="banner-title">ONE FACTORY</h1>
+                <p class="banner-subtitle">2024 Collection</p>
+                <a href="#" class="banner-cta">Discover More</a>
+            </div>
+        </div>
+        <div class="slide slide-2">
+            <div class="slide-content">
+                <h1 class="banner-title">New Arrival</h1>
+                <p class="banner-subtitle">Spring / Summer 2024</p>
+                <a href="#" class="banner-cta">Shop Now</a>
+            </div>
+        </div>
+        <div class="slide slide-3">
+            <div class="slide-content">
+                <h1 class="banner-title">Sale</h1>
+                <p class="banner-subtitle">Up to 50% Off</p>
+                <a href="#" class="banner-cta">View Collection</a>
+            </div>
+        </div>
+        <div class="slider-nav">
+            <button class="nav-btn" onclick="changeSlide(-1)">‹</button>
+            <button class="nav-btn" onclick="changeSlide(1)">›</button>
+        </div>
+        <div class="slider-dots">
+            <span class="dot active" onclick="currentSlide(0)"></span>
+            <span class="dot" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+        </div>
+        <div class="search-area">
+            <input type="text" class="search-input" placeholder="SEARCH">
+            <div style="display: flex; gap: 10px;">
+                <div class="tag active">Popular</div>
+                <div class="tag">Anorak</div>
+                <div class="tag">Hoodie</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-nav">
+        <div class="nav-item">About</div>
+        <div class="nav-item">How to Order</div>
+        <div class="nav-item">Contact</div>
+        <div class="nav-item active">Shop</div>
+        <div class="nav-item">Reviews</div>
+    </div>
+    
+    <div class="container">
+        <div class="sidebar">
+            <div class="sidebar-title">Categories</div>
+            <div class="category-item active">T-Shirts</div>
+            <div class="category-item">Sweatshirts</div>
+            <div class="category-item">Hoodies</div>
+            <div class="category-item">Long Sleeve</div>
+            <div class="category-item">Short Sleeve</div>
+            <div class="category-item">Anoraks</div>
+        </div>
+        
+        <div class="main-content">
+            <h2 class="section-title">Featured Collection</h2>
+            <div class="product-grid">
+                <div class="product-item">
+                    <div class="product-image">
+                        <div class="product-badge">New</div>
+                        <div style="background: linear-gradient(135deg, #f5f1ea 0%, #e8dcc4 100%); height: 100%;"></div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Essential Round Tee</div>
+                        <div class="product-price">
+                            ₩15,000
+                            <span class="product-price-old">₩20,000</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-item">
+                    <div class="product-image">
+                        <div class="product-badge">Best</div>
+                        <div style="background: linear-gradient(135deg, #3a3530 0%, #2c2622 100%); height: 100%;"></div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Oversized Hood Zip-up</div>
+                        <div class="product-price">₩45,000</div>
+                    </div>
+                </div>
+                
+                <div class="product-item">
+                    <div class="product-image">
+                        <div style="background: linear-gradient(135deg, #d4c5b0 0%, #c2b09e 100%); height: 100%;"></div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Premium Sweatshirt</div>
+                        <div class="product-price">₩38,000</div>
+                    </div>
+                </div>
+                
+                <div class="product-item">
+                    <div class="product-image">
+                        <div class="product-badge">Sale</div>
+                        <div style="background: linear-gradient(135deg, #b8956a 0%, #9d7f56 100%); height: 100%;"></div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Classic Polo Shirt</div>
+                        <div class="product-price">
+                            ₩22,000
+                            <span class="product-price-old">₩32,000</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-item">
+                    <div class="product-image">
+                        <div style="background: linear-gradient(135deg, #8b8370 0%, #75715e 100%); height: 100%;"></div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Minimal Basic Tee</div>
+                        <div class="product-price">₩18,000</div>
+                    </div>
+                </div>
+                
+                <div class="product-item">
+                    <div class="product-image">
+                        <div style="background: linear-gradient(135deg, #c5b8a5 0%, #aea391 100%); height: 100%;"></div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Signature Hoodie</div>
+                        <div class="product-price">₩52,000</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="quick-menu">
+        <a href="#" class="quick-btn kakao">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 3C6.48 3 2 6.58 2 11C2 13.69 3.67 16.03 6.24 17.42L5.23 21L9.24 18.83C10.1 18.94 11.05 19 12 19C17.52 19 22 15.42 22 11C22 6.58 17.52 3 12 3Z"/>
+            </svg>
+        </a>
+        <div class="quick-btn top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</div>
+    </div>
+    
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        
+        setInterval(() => changeSlide(1), 6000);
+        
+        function changeSlide(direction) {
+            slides[currentSlideIndex].classList.remove('active');
+            dots[currentSlideIndex].classList.remove('active');
+            currentSlideIndex = (currentSlideIndex + direction + slides.length) % slides.length;
+            slides[currentSlideIndex].classList.add('active');
+            dots[currentSlideIndex].classList.add('active');
+        }
+        
+        function currentSlide(index) {
+            slides[currentSlideIndex].classList.remove('active');
+            dots[currentSlideIndex].classList.remove('active');
+            currentSlideIndex = index;
+            slides[currentSlideIndex].classList.add('active');
+            dots[currentSlideIndex].classList.add('active');
+        }
+    </script>
+</body>
+</html>
